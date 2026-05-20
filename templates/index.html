@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wrapped. | Digital Music Store</title>
+    <meta name="description" content="Your personal DBMS for digital music tracking and history.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="wave-container">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    <header>
+
+        <nav>
+            <ul>
+                <li><span style="color: var(--text-main)">{{ user_name }}</span></li>
+                <li><a href="/logout">Log Out</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- The Spotify Wrapped Hero View -->
+    <section class="hero-section">
+        <h1 class="hero-title">wrapped.</h1>
+        <p class="hero-subtitle">your musical review</p>
+        <a href="#dashboard" class="scroll-indicator">↓ Scroll to Discover</a>
+    </section>
+
+    <!-- The Data Dashboard -->
+    <main id="dashboard">
+        {% if not has_spotify %}
+        <div class="spotify-banner">
+            <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; letter-spacing: -1px;">Sync with Spotify</h2>
+            <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem;">Connect your account to discover your true top tracks.</p>
+            <a href="/spotify/login" class="spotify-btn">Connect to Spotify</a>
+        </div>
+        {% else %}
+        <!-- Spotify Wrapped Stats Display -->
+        <div style="margin-bottom: 4rem;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <p style="background: rgba(29, 185, 84, 0.1); color: var(--accent); padding: 0.8rem 1.5rem; border-radius: 30px; display: inline-block; font-weight: 600; margin-bottom: 10px;">
+                    ✓ Spotify Connected
+                </p>
+                <div>
+                    <a href="{{ url_for('spotify_logout') }}" style="color: var(--text-muted); font-size: 0.9rem; text-decoration: underline;">Disconnect & Switch Account</a>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 3rem;">
+                <!-- Top Artists Section -->
+                <div style="margin-bottom: 4rem;">
+                    <h3 style="font-size: 2rem; font-weight: 900; color: var(--accent); text-align: center; margin-bottom: 2rem; letter-spacing: -1px;">Top Artists</h3>
+                    <div id="stat-artist">Loading...</div>
+                </div>
+
+                <!-- Top Songs Section -->
+                <div style="margin-bottom: 4rem;">
+                    <h3 style="font-size: 2rem; font-weight: 900; color: var(--accent); text-align: center; margin-bottom: 2rem; letter-spacing: -1px;">Top Songs</h3>
+                    <div id="stat-track">Loading...</div>
+                </div>
+            </div>
+            
+            <div style="padding: 1.5rem; background: rgba(0,0,0,0.4); border-radius: 8px; font-style: italic; border-left: 4px solid var(--accent); margin-bottom: 3rem;">
+                <h4 style="color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">AI Mood Analysis</h4>
+                "<span id="stat-msg" style="font-size: 1.2rem;">Analyzing your musical sentiment...</span>"
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="dashboard-grid">
+            <!-- Left Column: Available Songs / Recommendations -->
+            <section class="card">
+                <h2 class="section-title">Discover</h2>
+                <div class="item-list" id="song-list">
+                    <p style="color: var(--text-muted); font-size: 1.2rem;">Loading algorithm...</p>
+                </div>
+            </section>
+
+            <!-- Right Column: History -->
+            <section class="card">
+                <h2 class="section-title">Top Plays</h2>
+                <div class="item-list" id="history-list">
+                    <p style="color: var(--text-muted); font-size: 1.2rem;">Fetching history...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="toast">Populating history database...</div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
